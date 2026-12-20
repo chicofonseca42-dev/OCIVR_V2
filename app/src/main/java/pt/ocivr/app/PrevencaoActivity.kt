@@ -15,8 +15,8 @@ import java.io.IOException
 
 class PrevencaoActivity : AppCompatActivity() {
 
-    private val csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSdNR3aU3EKJ2dc9buUjv0bqTbNiMwQIiXcgeIBsTf3Kfz5u3KJ6pEHlQ_vCpN9yNO4JCELoFIfFVzD/pub?gid=1444605401&single=true&output=csv"
-    private val urlSheet = "https://docs.google.com/spreadsheets/d/1iRu6GlZ9GNlipGW2NXt17Qea-TTRKlssql5BOfWd-J4"
+    private val csvUrl = "https://docs.google.com/spreadsheets/d/14Yo06yfyo-b55X28kXHt9YPDkopK9u5n4hXkGp7zS8c/gviz/tq?tqx=out:csv&gid=1444605401"
+    private val urlSheet = "https://docs.google.com/spreadsheets/d/14Yo06yfyo-b55X28kXHt9YPDkopK9u5n4hXkGp7zS8c/edit?gid=1444605401#gid=1444605401"
     private val PREFS = "prevencao_cache"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,6 +90,14 @@ class PrevencaoActivity : AppCompatActivity() {
 
             override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
                 val body = response.body?.string() ?: return
+
+                if (body.trim().startsWith("<!DOCTYPE", ignoreCase = true) || body.trim().startsWith("<html", ignoreCase = true)) {
+                    runOnUiThread {
+                        txtEstado.text = "⚠️ A folha necessita de acesso público"
+                    }
+                    return
+                }
+
                 val linhas = body.lines()
 
                 val semanaRaw = linhas.getOrNull(0)

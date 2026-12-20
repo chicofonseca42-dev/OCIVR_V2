@@ -65,6 +65,33 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- BOTÃO COLAR DO CLIPBOARD -->
+        <Button
+            android:id="@+id/btnColarClipboard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📋 COLAR DO COPIADO"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#00838F"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- HISTÓRICO DE PESQUISAS RECENTES -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="16dp">
+            <LinearLayout
+                android:id="@+id/containerHistorico"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"/>
+        </HorizontalScrollView>
+
         <!-- RESULTADOS -->
         <ScrollView
             android:id="@+id/scrollResultados"

@@ -174,7 +174,19 @@ class ConfiguracoesActivity : AppCompatActivity() {
                 }
                 override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
                     val body = response.body?.string()
-                    if (body != null) openFileOutput(base.second, MODE_PRIVATE).use { it.write(body.toByteArray()) }
+                    if (body != null) {
+                        openFileOutput(base.second, MODE_PRIVATE).use { it.write(body.toByteArray()) }
+                        val nomeTabela = when (base.second) {
+                            nomeFicheiroCache -> AppDatabase.TABELA_CIRCUITOS
+                            ficheiroMovel -> AppDatabase.TABELA_MOVEL
+                            ficheiroSiresp -> AppDatabase.TABELA_SIRESP
+                            ficheiroFixa -> AppDatabase.TABELA_FIXA
+                            else -> ""
+                        }
+                        if (nomeTabela.isNotEmpty()) {
+                            AppDatabase.getInstance(this@ConfiguracoesActivity).guardarTabelaGenerica(nomeTabela, body.lines())
+                        }
+                    }
                     concluido++
                     if (concluido == bases.size) {
                         val data = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())

@@ -35,6 +35,9 @@ class MainActivity : AppCompatActivity() {
         // 🔄 Atualizar bases em background
         atualizarBasesBackground()
 
+        // 🛡️ Agendar Lembretes de Prevenção em segundo plano (WorkManager)
+        agendarVerificacaoPrevencao()
+
         // ⚙️ Configurações
         click(R.id.btnConfiguracoes) {
             startActivity(Intent(this, ConfiguracoesActivity::class.java))
@@ -67,7 +70,7 @@ class MainActivity : AppCompatActivity() {
         click(R.id.cardSouMeo) { abrirNoApp("https://eu.telecom.pt/irj/portal", "SouMEO") }
 
         // 📈 Agendamentos
-        click(R.id.cardAgendamentos) { abrirUrl("https://docs.google.com/spreadsheets/d/1t3cZeesYG4JSvl9hoiTvMZWK5lEPpd1IHHKnS0-ZrsQ/edit#gid=1804031589") }
+        click(R.id.cardAgendamentos) { abrirUrl("https://docs.google.com/spreadsheets/d/1KeKZLjFo_6ufzfV2Baip__Of_0nj1BnjbwHAz1NR4ec/edit?gid=1804031589#gid=1804031589") }
     }
 
     // ─────────────────────────────────────────
@@ -88,7 +91,19 @@ class MainActivity : AppCompatActivity() {
                 override fun onFailure(call: okhttp3.Call, e: java.io.IOException) { }
                 override fun onResponse(call: okhttp3.Call, response: okhttp3.Response) {
                     val body = response.body?.string()
-                    if (body != null) openFileOutput(base.second, MODE_PRIVATE).use { it.write(body.toByteArray()) }
+                    if (body != null) {
+                        openFileOutput(base.second, MODE_PRIVATE).use { it.write(body.toByteArray()) }
+                        val nomeTabela = when (base.second) {
+                            "base_cache.csv" -> AppDatabase.TABELA_CIRCUITOS
+                            "rede_movel_cache.csv" -> AppDatabase.TABELA_MOVEL
+                            "rede_siresp_cache.csv" -> AppDatabase.TABELA_SIRESP
+                            "rede_fixa_cache.csv" -> AppDatabase.TABELA_FIXA
+                            else -> ""
+                        }
+                        if (nomeTabela.isNotEmpty()) {
+                            AppDatabase.getInstance(this@MainActivity).guardarTabelaGenerica(nomeTabela, body.lines())
+                        }
+                    }
                     concluido++
                     if (concluido == bases.size) {
                         val data = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())
@@ -114,6 +129,31 @@ class MainActivity : AppCompatActivity() {
     // ─────────────────────────────────────────
     private fun abrirUrl(url: String) {
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }
+
+    // ─────────────────────────────────────────
+    // Agendar verificação automática de prevenção
+    // ─────────────────────────────────────────
+    private fun agendarVerificacaoPrevencao() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 101)
+            }
+        }
+
+        val constraints = androidx.work.Constraints.Builder()
+            .setRequiredNetworkType(androidx.work.NetworkType.CONNECTED)
+            .build()
+
+        val workRequest = androidx.work.PeriodicWorkRequestBuilder<PrevencaoWorker>(
+            12, java.util.concurrent.TimeUnit.HOURS
+        ).setConstraints(constraints).build()
+
+        androidx.work.WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "PrevencaoCheckWork",
+            androidx.work.ExistingPeriodicWorkPolicy.KEEP,
+            workRequest
+        )
     }
 
     // ─────────────────────────────────────────

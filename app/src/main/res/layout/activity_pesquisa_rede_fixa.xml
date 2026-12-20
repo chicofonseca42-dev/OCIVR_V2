@@ -67,6 +67,20 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- HISTÓRICO DE PESQUISAS RECENTES -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="16dp">
+            <LinearLayout
+                android:id="@+id/containerHistorico"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"/>
+        </HorizontalScrollView>
+
         <!-- RESULTADOS -->
         <ScrollView
             android:id="@+id/scrollResultados"

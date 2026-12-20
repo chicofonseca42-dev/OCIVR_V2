@@ -11,8 +11,8 @@ android {
         applicationId = "pt.ocivr.app"
         minSdk = 24
         targetSdk = 34   // 👈 ALTERADO
-        versionCode = 9
-        versionName = "2.4"
+        versionCode = 10
+        versionName = "4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -47,6 +47,7 @@ dependencies {
 
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")

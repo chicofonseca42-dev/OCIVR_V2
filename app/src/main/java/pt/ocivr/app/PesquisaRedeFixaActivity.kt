@@ -302,11 +302,11 @@ class PesquisaRedeFixaActivity : AppCompatActivity() {
         }
 
         btnMapa.setOnClickListener {
-            val l1 = lat.trim()
-            val l2 = lon.trim()
+            val l1 = lat.trim().replace(",", ".")
+            val l2 = lon.trim().replace(",", ".")
             val nomeExibicao = if (nomePI.isNotEmpty()) nomePI else acl
             if (l1.isNotEmpty() && l2.isNotEmpty() && l1 != "--" && l2 != "--") {
-                val geoUri = android.net.Uri.parse("geo:$l1,$l2?q=$l1,$l2($nomeExibicao)")
+                val geoUri = android.net.Uri.parse("geo:$l1,$l2?q=$l1,$l2")
                 val mapIntent = Intent(Intent.ACTION_VIEW, geoUri)
                 val chooser = Intent.createChooser(mapIntent, "Navegar para $nomeExibicao com:")
                 startActivity(chooser)

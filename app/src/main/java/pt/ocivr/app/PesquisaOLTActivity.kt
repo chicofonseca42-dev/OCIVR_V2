@@ -103,7 +103,10 @@ class PesquisaOLTActivity : AppCompatActivity() {
                         "Débito" to celula(3),
                         "Interface SR" to celula(4),
                         "GECA" to celula(5),
-                        "Localidade" to celula(6)
+                        "Localidade" to celula(6),
+                        "LAT" to celula(7),
+                        "LON" to celula(8),
+                        "MAPS" to celula(9)
                     )
 
                     todasOlts.add(itemMap)
@@ -162,6 +165,10 @@ class PesquisaOLTActivity : AppCompatActivity() {
                         } catch (e: Exception) { "" }
                     }
 
+                    for (colIdx in 0 until minOf(15, celulas.length())) {
+                        android.util.Log.d("OLT_COLUMNS", "Row $i, Col $colIdx: ${celula(colIdx)}")
+                    }
+
                     todasOlts.add(mapOf(
                         "OLT" to celula(0),
                         "ACL" to celula(1),
@@ -169,7 +176,10 @@ class PesquisaOLTActivity : AppCompatActivity() {
                         "Débito" to celula(3),
                         "Interface SR" to celula(4),
                         "GECA" to celula(5),
-                        "Localidade" to celula(6)
+                        "Localidade" to celula(6),
+                        "LAT" to celula(7),
+                        "LON" to celula(8),
+                        "MAPS" to celula(9)
                     ))
                 }
 
@@ -316,6 +326,37 @@ class PesquisaOLTActivity : AppCompatActivity() {
             }
             layout.addView(tvNota)
         }
+
+        val mapsLink = (dados["MAPS"] ?: "").trim()
+        val l1 = (dados["LAT"] ?: "").trim().replace(",", ".")
+        val l2 = (dados["LON"] ?: "").trim().replace(",", ".")
+        val nomeExibicao = if (oltNome.isNotEmpty()) oltNome else aclNome
+
+        val btnMapa = Button(this).apply {
+            text = "📍 COMO CHEGAR (WAZE / MAPS)"
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.parseColor("#00838F"))
+            setPadding(20, 20, 20, 20)
+            textSize = 14f
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 16, 0, 0) }
+        }
+
+        btnMapa.setOnClickListener {
+            if (l1.isNotEmpty() && l2.isNotEmpty() && l1 != "--" && l2 != "--") {
+                val geoUri = android.net.Uri.parse("geo:$l1,$l2?q=$l1,$l2")
+                val mapIntent = Intent(Intent.ACTION_VIEW, geoUri)
+                val chooser = Intent.createChooser(mapIntent, "Navegar para $nomeExibicao com:")
+                startActivity(chooser)
+            } else if (mapsLink.isNotEmpty() && mapsLink != "--" && mapsLink.startsWith("http")) {
+                startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(mapsLink)))
+            } else {
+                Toast.makeText(this@PesquisaOLTActivity, "Sem coordenadas GPS disponíveis para esta OLT", Toast.LENGTH_SHORT).show()
+            }
+        }
+        layout.addView(btnMapa)
 
         // --- BOTÕES LADO A LADO (NOTA E PARTILHAR) ---
         val layoutBotoes = LinearLayout(this).apply {

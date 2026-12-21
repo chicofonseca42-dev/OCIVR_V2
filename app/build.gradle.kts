@@ -11,8 +11,8 @@ android {
         applicationId = "pt.ocivr.app"
         minSdk = 24
         targetSdk = 34   // 👈 ALTERADO
-        versionCode = 10
-        versionName = "4.0"
+        versionCode = 11
+        versionName = "4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

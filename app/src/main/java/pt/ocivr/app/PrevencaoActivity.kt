@@ -11,12 +11,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.json.JSONObject
 import java.io.IOException
 
 class PrevencaoActivity : AppCompatActivity() {
 
-    private val csvUrl = "https://docs.google.com/spreadsheets/d/14Yo06yfyo-b55X28kXHt9YPDkopK9u5n4hXkGp7zS8c/gviz/tq?tqx=out:csv&gid=1444605401"
-    private val urlSheet = "https://docs.google.com/spreadsheets/d/14Yo06yfyo-b55X28kXHt9YPDkopK9u5n4hXkGp7zS8c/edit?gid=1444605401#gid=1444605401"
+    private val csvUrl = "https://docs.google.com/spreadsheets/d/1KeKZLjFo_6ufzfV2Baip__Of_0nj1BnjbwHAz1NR4ec/gviz/tq?tqx=out:json&sheet=Semana+Atual"
+    private val urlSheet = "https://docs.google.com/spreadsheets/d/1KeKZLjFo_6ufzfV2Baip__Of_0nj1BnjbwHAz1NR4ec/edit?usp=sharing"
     private val PREFS = "prevencao_cache"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -98,24 +99,42 @@ class PrevencaoActivity : AppCompatActivity() {
                     return
                 }
 
-                val linhas = body.lines()
+                var nomePrevencao = "--"
+                var semanaRaw = "--"
 
-                val semanaRaw = linhas.getOrNull(0)
-                    ?.split(",")?.getOrNull(0)
-                    ?.trim()?.removePrefix("\"")?.removeSuffix("\"")
-                    ?: "--"
+                try {
+                    val json = body.substring(body.indexOf("{"), body.lastIndexOf("}") + 1)
+                    val rows = JSONObject(json).getJSONObject("table").getJSONArray("rows")
+                    android.util.Log.d("PREVENCAO_JSON", rows.toString())
+
+                    // 1. Técnico de Prevenção da célula B1 (Row 0, Col 1)
+                    val row0 = rows.optJSONObject(0)
+                    val cells0 = row0?.optJSONArray("c")
+                    val rawB1 = cells0?.optJSONObject(1)?.optString("v") ?: cells0?.optJSONObject(1)?.opt("v")?.toString() ?: ""
+                    nomePrevencao = rawB1
+                        .replace(Regex("(?i)prevenç[ãa]o[:\\s]*"), "")
+                        .trim()
+                    if (nomePrevencao.isEmpty()) nomePrevencao = "--"
+
+                    // 2. Semana e Data (procurar "Semana:")
+                    for (i in 0 until rows.length()) {
+                        val cells = rows.getJSONObject(i).optJSONArray("c") ?: continue
+                        for (j in 0 until cells.length()) {
+                            val cellObj = cells.optJSONObject(j)
+                            val v = cellObj?.optString("v") ?: cellObj?.opt("v")?.toString() ?: ""
+                            if (v.startsWith("Semana:", ignoreCase = true)) {
+                                semanaRaw = v
+                                break
+                            }
+                        }
+                        if (semanaRaw != "--") break
+                    }
+                } catch (e: Exception) {
+                    android.util.Log.e("PREVENCAO", "Erro ao fazer parse do JSON: ${e.message}")
+                }
+                android.util.Log.d("PREVENCAO_DEBUG", "nomePrevencao: $nomePrevencao | semanaRaw: $semanaRaw")
 
                 val semanaFormatada = formatarSemana(semanaRaw)
-
-                var nomePrevencao = "--"
-                for (i in 1 until linhas.size) {
-                    val cols = parseCsvLine(linhas[i])
-                    val colC = cols.getOrNull(2)?.trim() ?: ""
-                    if (colC.equals("x", ignoreCase = true)) {
-                        nomePrevencao = cols.getOrNull(1)?.trim() ?: "--"
-                        break
-                    }
-                }
 
                 // Guardar em cache
                 guardarCache(nomePrevencao, semanaFormatada)

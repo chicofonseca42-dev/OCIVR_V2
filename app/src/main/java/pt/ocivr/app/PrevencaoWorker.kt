@@ -11,13 +11,14 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.json.JSONObject
 
 class PrevencaoWorker(
     context: Context,
     params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
-    private val csvUrl = "https://docs.google.com/spreadsheets/d/14Yo06yfyo-b55X28kXHt9YPDkopK9u5n4hXkGp7zS8c/gviz/tq?tqx=out:csv&gid=1444605401"
+    private val csvUrl = "https://docs.google.com/spreadsheets/d/1KeKZLjFo_6ufzfV2Baip__Of_0nj1BnjbwHAz1NR4ec/gviz/tq?tqx=out:json&sheet=Semana+Atual"
 
     override suspend fun doWork(): Result {
         try {
@@ -34,19 +35,34 @@ class PrevencaoWorker(
             }
 
             val linhas = body.lines()
-            val semanaRaw = linhas.getOrNull(0)
-                ?.split(",")?.getOrNull(0)
-                ?.trim()?.removePrefix("\"")?.removeSuffix("\"")
-                ?: "--"
+            var nomePrevencao = "--"
+            var semanaRaw = "--"
 
-            var nomePrevencao = ""
-            for (i in 1 until linhas.size) {
-                val cols = parseCsvLine(linhas[i])
-                val colC = cols.getOrNull(2)?.trim() ?: ""
-                if (colC.equals("x", ignoreCase = true)) {
-                    nomePrevencao = cols.getOrNull(1)?.trim() ?: ""
-                    break
+            try {
+                val json = body.substring(body.indexOf("{"), body.lastIndexOf("}") + 1)
+                val rows = JSONObject(json).getJSONObject("table").getJSONArray("rows")
+
+                val row0 = rows.optJSONObject(0)
+                val cells0 = row0?.optJSONArray("c")
+                val rawB1 = cells0?.optJSONObject(1)?.optString("v") ?: cells0?.optJSONObject(1)?.opt("v")?.toString() ?: ""
+                nomePrevencao = rawB1
+                    .replace(Regex("(?i)prevenç[ãa]o[:\\s]*"), "")
+                    .trim()
+                if (nomePrevencao.isEmpty()) nomePrevencao = "--"
+
+                for (i in 0 until rows.length()) {
+                    val cells = rows.getJSONObject(i).optJSONArray("c") ?: continue
+                    for (j in 0 until cells.length()) {
+                        val cellObj = cells.optJSONObject(j)
+                        val v = cellObj?.optString("v") ?: cellObj?.opt("v")?.toString() ?: ""
+                        if (v.startsWith("Semana:", ignoreCase = true)) {
+                            semanaRaw = v
+                            break
+                        }
+                    }
+                    if (semanaRaw != "--") break
                 }
+            } catch (e: Exception) {
             }
 
             if (nomePrevencao.isNotEmpty()) {

@@ -9,7 +9,7 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, n
 
     companion object {
         private const val DATABASE_NAME = "ocivr_local_v2.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 4
 
         // Tabelas
         const val TABELA_OLT = "tabela_olt"
@@ -42,7 +42,10 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, n
                 debito TEXT,
                 interface_sr TEXT,
                 geca TEXT,
-                localidade TEXT
+                localidade TEXT,
+                lat TEXT,
+                lon TEXT,
+                maps TEXT
             )
             """.trimIndent()
         )
@@ -91,6 +94,9 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, n
                     put("interface_sr", item["Interface SR"] ?: "")
                     put("geca", item["GECA"] ?: "")
                     put("localidade", item["Localidade"] ?: "")
+                    put("lat", item["LAT"] ?: "")
+                    put("lon", item["LON"] ?: "")
+                    put("maps", item["MAPS"] ?: "")
                 }
                 db.insert(TABELA_OLT, null, cv)
             }
@@ -117,7 +123,10 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, n
                     "Débito" to c.getString(c.getColumnIndexOrThrow("debito")),
                     "Interface SR" to c.getString(c.getColumnIndexOrThrow("interface_sr")),
                     "GECA" to c.getString(c.getColumnIndexOrThrow("geca")),
-                    "Localidade" to c.getString(c.getColumnIndexOrThrow("localidade"))
+                    "Localidade" to c.getString(c.getColumnIndexOrThrow("localidade")),
+                    "LAT" to c.getString(c.getColumnIndexOrThrow("lat")),
+                    "LON" to c.getString(c.getColumnIndexOrThrow("lon")),
+                    "MAPS" to c.getString(c.getColumnIndexOrThrow("maps"))
                 )
                 resultados.add(map)
             }

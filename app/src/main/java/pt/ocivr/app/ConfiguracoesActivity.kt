@@ -61,18 +61,18 @@ class ConfiguracoesActivity : AppCompatActivity() {
         val switchSimular = findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.switchSimularPrevencao)
         val txtTituloSistema = findViewById<TextView>(R.id.txtTituloSistema)
 
-        // Inicialmente oculto para toda a gente
+        // Oculto por padrão
         containerModoTeste?.visibility = View.GONE
 
-        // Revela ao manter o toque premido na palavra SISTEMA (com a borda azul)
-        txtTituloSistema?.setOnLongClickListener {
+        // Tocar na palavra SISTEMA alterna (mostra / esconde) o Modo de Teste
+        txtTituloSistema?.setOnClickListener {
             if (containerModoTeste?.visibility == View.VISIBLE) {
                 containerModoTeste.visibility = View.GONE
+                Toast.makeText(this, "Modo de Teste ocultado", Toast.LENGTH_SHORT).show()
             } else {
-                containerModoTeste?.visibility = View.VISIBLE
+                containerModoTeste.visibility = View.VISIBLE
                 Toast.makeText(this, "Modo de Teste revelado!", Toast.LENGTH_SHORT).show()
             }
-            true
         }
 
         val prefsConfig = getSharedPreferences("config", MODE_PRIVATE)

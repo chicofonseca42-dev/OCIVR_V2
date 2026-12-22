@@ -132,22 +132,30 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- SISTEMA -->
-        <TextView
-            android:id="@+id/txtTituloSistema"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="SISTEMA"
-            android:textColor="#4DD0E1"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.15"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
-            android:background="@drawable/bg_sistema_border"
-            android:layout_marginBottom="8dp"
+            android:layout_marginBottom="12dp"
             android:layout_marginStart="4dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#1A4DD0E1"
+            app:strokeColor="#4DD0E1"
+            app:strokeWidth="1.5dp"
             android:clickable="true"
-            android:focusable="true"/>
+            android:focusable="true">
+            <TextView
+                android:id="@+id/txtTituloSistema"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SISTEMA"
+                android:textColor="#4DD0E1"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"/>
+        </com.google.android.material.card.MaterialCardView>
 
         <GridLayout
             android:layout_width="match_parent"

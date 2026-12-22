@@ -83,7 +83,7 @@ class PrevencaoWorker(
                         prefs.edit().putString("ultima_semana_notificada", semanaRaw).apply()
 
                         mostrarNotificacao(
-                            "🛡️ OCI VR — Lembrete de Prevenção",
+                            "🛡️ OCIVR — Lembrete de Prevenção",
                             "Atenção $nomePrevencao! Esta semana estás de prevenção ($semanaRaw)."
                         )
                     }

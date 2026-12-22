@@ -30,11 +30,6 @@ class PrevencaoActivity : AppCompatActivity() {
         // ── Atualizar em background ──
         carregarDados()
 
-        findViewById<View>(R.id.btnVerSheet).setOnClickListener {
-            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(urlSheet)))
-        }
-
         findViewById<View>(R.id.btnAtualizar).setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             carregarDados()

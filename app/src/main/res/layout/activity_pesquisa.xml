@@ -65,18 +65,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- BOTÃO COLAR DO CLIPBOARD -->
-        <Button
-            android:id="@+id/btnColarClipboard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="📋 COLAR DO COPIADO"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#00838F"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp"/>
+
 
         <!-- HISTÓRICO DE PESQUISAS RECENTES -->
         <HorizontalScrollView

@@ -57,6 +57,31 @@ class ConfiguracoesActivity : AppCompatActivity() {
         atualizarTextoData()
         verificarEstadoBase()
 
+        val containerModoTeste = findViewById<View>(R.id.containerModoTeste)
+        val switchSimular = findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.switchSimularPrevencao)
+        val txtTituloSistema = findViewById<TextView>(R.id.txtTituloSistema)
+
+        // Inicialmente oculto para toda a gente
+        containerModoTeste?.visibility = View.GONE
+
+        // Revela ao manter o toque premido na palavra SISTEMA (com a borda azul)
+        txtTituloSistema?.setOnLongClickListener {
+            if (containerModoTeste?.visibility == View.VISIBLE) {
+                containerModoTeste.visibility = View.GONE
+            } else {
+                containerModoTeste?.visibility = View.VISIBLE
+                Toast.makeText(this, "Modo de Teste revelado!", Toast.LENGTH_SHORT).show()
+            }
+            true
+        }
+
+        val prefsConfig = getSharedPreferences("config", MODE_PRIVATE)
+        switchSimular?.isChecked = prefsConfig.getBoolean("simular_prevencao_teste", false)
+        switchSimular?.setOnCheckedChangeListener { _, isChecked ->
+            prefsConfig.edit().putBoolean("simular_prevencao_teste", isChecked).apply()
+            Toast.makeText(this, if (isChecked) "Modo Teste de Prevenção ATIVADO" else "Modo Teste DESATIVADO", Toast.LENGTH_SHORT).show()
+        }
+
         click(R.id.btnAtualizarBase) { atualizarBase() }
 
         click(R.id.btnLimparCache) {

@@ -40,22 +40,6 @@ class PesquisaActivity : AppCompatActivity() {
         btnPesquisar.setOnClickListener {
             executarPesquisa(etNumero.text.toString().trim())
         }
-
-        val btnColarClipboard = findViewById<Button>(R.id.btnColarClipboard)
-        btnColarClipboard.setOnClickListener {
-            val clipboard = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
-            val clipData = clipboard.primaryClip
-            if (clipData != null && clipData.itemCount > 0) {
-                val textoCopiado = clipData.getItemAt(0).text?.toString()?.trim() ?: ""
-                if (textoCopiado.isNotEmpty()) {
-                    executarPesquisa(textoCopiado)
-                } else {
-                    Toast.makeText(this, "O clipboard está vazio", Toast.LENGTH_SHORT).show()
-                }
-            } else {
-                Toast.makeText(this, "Nada copiado para colar", Toast.LENGTH_SHORT).show()
-            }
-        }
     }
 
     private fun executarPesquisa(numero: String) {

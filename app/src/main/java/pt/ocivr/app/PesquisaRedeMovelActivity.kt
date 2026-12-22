@@ -238,7 +238,7 @@ class PesquisaRedeMovelActivity : AppCompatActivity() {
 
     private fun partilharFicha(id: String, nome: String, concelho: String, lat: String, lon: String, mapsLink: String) {
         val texto = """
-            📋 FICHA REDE MÓVEL (OCI VR)
+            📋 FICHA REDE MÓVEL (OCIVR)
             • ID: $id
             • Nome: $nome
             • Concelho: $concelho

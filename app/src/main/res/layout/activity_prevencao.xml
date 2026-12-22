@@ -166,55 +166,41 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- BOTÕES -->
-            <LinearLayout
+            <!-- BOTÃO ATUALIZAR CENTRADO -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnAtualizar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <!-- Atualizar -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnAtualizar"
-                    android:layout_width="0dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:rippleColor="#33FFFFFF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#12FFFFFF"
+                app:strokeColor="#4DD0E1"
+                app:strokeWidth="1.5dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:rippleColor="#33FFFFFF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp"
-                    app:cardBackgroundColor="#12FFFFFF"
-                    app:strokeColor="#4DD0E1"
-                    app:strokeWidth="1.5dp">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔄" android:textSize="20sp"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ATUALIZAR" android:textSize="11sp" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginTop="6dp" android:letterSpacing="0.1"/>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Ver Sheet -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnVerSheet"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:rippleColor="#33FFFFFF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp"
-                    app:cardBackgroundColor="#12FFFFFF"
-                    app:strokeColor="#4DD0E1"
-                    app:strokeWidth="1.5dp">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📊" android:textSize="20sp"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VER SHEET" android:textSize="11sp" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginTop="6dp" android:letterSpacing="0.1"/>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-            </LinearLayout>
+                    android:orientation="horizontal"
+                    android:padding="18dp"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔄"
+                        android:textSize="20sp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ATUALIZAR"
+                        android:textSize="14sp"
+                        android:textColor="#FFFFFF"
+                        android:textStyle="bold"
+                        android:layout_marginStart="10dp"
+                        android:letterSpacing="0.1"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>

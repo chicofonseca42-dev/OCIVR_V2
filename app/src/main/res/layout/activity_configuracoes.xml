@@ -133,15 +133,21 @@
 
         <!-- SISTEMA -->
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/txtTituloSistema"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="SISTEMA"
             android:textColor="#4DD0E1"
             android:textSize="11sp"
             android:textStyle="bold"
             android:letterSpacing="0.15"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:background="@drawable/bg_sistema_border"
             android:layout_marginBottom="8dp"
-            android:layout_marginStart="4dp"/>
+            android:layout_marginStart="4dp"
+            android:clickable="true"
+            android:focusable="true"/>
 
         <GridLayout
             android:layout_width="match_parent"
@@ -192,6 +198,57 @@
             </com.google.android.material.card.MaterialCardView>
 
         </GridLayout>
+
+        <!-- MODO DE TESTE (EXCLUSIVO ADMIN / REVELÁVEL) -->
+        <LinearLayout
+            android:id="@+id/containerModoTeste"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MODO DE TESTE"
+                android:textColor="#4DD0E1"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:layout_marginStart="4dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#12FFFFFF"
+                app:strokeColor="#4DD0E1"
+                app:strokeWidth="1.5dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Simular Prevenção na Principal"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchSimularPrevencao"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

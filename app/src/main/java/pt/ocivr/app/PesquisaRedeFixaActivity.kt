@@ -226,7 +226,7 @@ class PesquisaRedeFixaActivity : AppCompatActivity() {
 
     private fun partilharFicha(acl: String, nomePI: String, nomePA: String, lat: String, lon: String, mapsLink: String) {
         val texto = """
-            📋 FICHA REDE FIXA (OCI VR)
+            📋 FICHA REDE FIXA (OCIVR)
             • ACL: $acl
             • Nome PI: $nomePI
             • Nome PA: $nomePA

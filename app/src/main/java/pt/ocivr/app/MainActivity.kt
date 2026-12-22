@@ -43,6 +43,9 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, ConfiguracoesActivity::class.java))
         }
 
+        // 🎉 Mensagem de Boas-Vindas (apenas na 1ª vez que a app é aberta)
+        verificarMensagemBoasVindas()
+
         // 📅 Semana Atual
         click(R.id.cardSemanaAtual) {
             startActivity(Intent(this, AgendamentosTesteActivity::class.java))
@@ -164,5 +167,58 @@ class MainActivity : AppCompatActivity() {
             putExtra("url", url)
             if (titulo.isNotEmpty()) putExtra("titulo", titulo)
         })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        verificarDestaquePrevencao()
+    }
+
+    private fun verificarDestaquePrevencao() {
+        val cardPrevencao = findViewById<com.google.android.material.card.MaterialCardView>(R.id.cardPrevencao) ?: return
+        val txtBadgePrevencao = findViewById<TextView>(R.id.txtBadgePrevencao)
+
+        val prefsConfig = getSharedPreferences("config", MODE_PRIVATE)
+        val modoTeste = prefsConfig.getBoolean("simular_prevencao_teste", false)
+
+        val (userNet, _) = Credenciais.obter(this)
+        val prefsCache = getSharedPreferences("prevencao_cache", MODE_PRIVATE)
+        val nomePrevencaoCache = prefsCache.getString("nome", "") ?: ""
+
+        val userLower = userNet.lowercase().trim()
+        val prevLower = nomePrevencaoCache.lowercase().trim()
+
+        val ehMesmoTecnico = userLower.isNotEmpty() && prevLower.isNotEmpty() &&
+                (prevLower.contains(userLower) || userLower.contains(prevLower))
+
+        if (modoTeste || ehMesmoTecnico) {
+            cardPrevencao.strokeColor = android.graphics.Color.parseColor("#00E676")
+            cardPrevencao.strokeWidth = dpToPx(3.5f)
+            txtBadgePrevencao?.visibility = View.VISIBLE
+        } else {
+            cardPrevencao.strokeColor = android.graphics.Color.parseColor("#4DD0E1")
+            cardPrevencao.strokeWidth = dpToPx(1.5f)
+            txtBadgePrevencao?.visibility = View.GONE
+        }
+    }
+
+    private fun dpToPx(dp: Float): Int {
+        return (dp * resources.displayMetrics.density).toInt()
+    }
+
+    private fun verificarMensagemBoasVindas() {
+        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+        val jaViu = prefs.getBoolean("viu_mensagem_2027", false)
+        if (!jaViu) {
+            prefs.edit().putBoolean("viu_mensagem_2027", true).apply()
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("🎉 OCIVR")
+                .setMessage("Bom 2027\nSejam Felizes")
+                .setPositiveButton("Obrigado! 🚀") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .setCancelable(false)
+                .show()
+        }
     }
 }

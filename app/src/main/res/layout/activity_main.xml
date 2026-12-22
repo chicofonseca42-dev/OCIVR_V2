@@ -224,6 +224,16 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:gravity="center">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🛡️" android:textSize="16sp"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PREVENÇÃO" android:textSize="11sp" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginTop="8dp" android:letterSpacing="0.1"/>
+                        <TextView
+                            android:id="@+id/txtBadgePrevencao"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🛡️ DE PREVENÇÃO!"
+                            android:textSize="9sp"
+                            android:textColor="#00E676"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            android:layout_marginTop="4dp"/>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

@@ -226,7 +226,7 @@ class PesquisaRedeSirespActivity : AppCompatActivity() {
 
     private fun partilharFicha(id: String, nome: String, localidade: String, lat: String, lon: String, mapsLink: String) {
         val texto = """
-            📋 FICHA REDE SIRESP (OCI VR)
+            📋 FICHA REDE SIRESP (OCIVR)
             • ID: $id
             • Nome: $nome
             • Localidade: $localidade

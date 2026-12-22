@@ -263,7 +263,7 @@ class PesquisaOLTActivity : AppCompatActivity() {
 
     private fun partilharFicha(dados: Map<String, String>) {
         val texto = """
-            📋 FICHA OLT (OCI VR)
+            📋 FICHA OLT (OCIVR)
             • OLT: ${dados["OLT"]}
             • ACL: ${dados["ACL"]}
             • SR: ${dados["SR"]}

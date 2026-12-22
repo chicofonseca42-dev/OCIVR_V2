@@ -59,13 +59,13 @@ class ConfiguracoesActivity : AppCompatActivity() {
 
         val containerModoTeste = findViewById<View>(R.id.containerModoTeste)
         val switchSimular = findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.switchSimularPrevencao)
-        val txtTituloSistema = findViewById<TextView>(R.id.txtTituloSistema)
+        val cardSistema = findViewById<View>(R.id.cardSistema)
 
         // Oculto por padrão
         containerModoTeste?.visibility = View.GONE
 
-        // Tocar na palavra SISTEMA alterna (mostra / esconde) o Modo de Teste
-        txtTituloSistema?.setOnClickListener {
+        // Tocar no cartão SISTEMA alterna (mostra / esconde) o Modo de Teste
+        cardSistema?.setOnClickListener {
             if (containerModoTeste?.visibility == View.VISIBLE) {
                 containerModoTeste.visibility = View.GONE
                 Toast.makeText(this, "Modo de Teste ocultado", Toast.LENGTH_SHORT).show()

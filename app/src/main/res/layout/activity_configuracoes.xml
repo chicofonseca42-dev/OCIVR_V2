@@ -133,6 +133,7 @@
 
         <!-- SISTEMA -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSistema"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
@@ -143,7 +144,8 @@
             app:strokeColor="#4DD0E1"
             app:strokeWidth="1.5dp"
             android:clickable="true"
-            android:focusable="true">
+            android:focusable="true"
+            app:rippleColor="#33FFFFFF">
             <TextView
                 android:id="@+id/txtTituloSistema"
                 android:layout_width="wrap_content"

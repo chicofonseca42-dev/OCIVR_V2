@@ -208,9 +208,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun verificarMensagemBoasVindas() {
         val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
-        val jaViu = prefs.getBoolean("viu_mensagem_2027", false)
+        val jaViu = prefs.getBoolean("viu_mensagem_2027_v2", false)
         if (!jaViu) {
-            prefs.edit().putBoolean("viu_mensagem_2027", true).apply()
+            prefs.edit().putBoolean("viu_mensagem_2027_v2", true).apply()
             androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle("🎉 OCIVR")
                 .setMessage("Bom 2027\nSejam Felizes")

@@ -67,16 +67,7 @@ class PesquisaActivity : AppCompatActivity() {
                 }
 
                 for (item in resultados) {
-                    container.addView(
-                        criarCard(
-                            item["numero"] ?: "",
-                            item["odf"] ?: "",
-                            item["posicoes"] ?: "",
-                            item["mfr"] ?: "",
-                            item["sb"] ?: "",
-                            item["rede"] ?: ""
-                        )
-                    )
+                    container.addView(criarCard(item))
                 }
             }
         }
@@ -143,7 +134,7 @@ class PesquisaActivity : AppCompatActivity() {
 
     private fun buscarResultadosAgrupados(
         numero: String,
-        callback: (List<Map<String, String>>) -> Unit
+        callback: (List<Map<String, Any>>) -> Unit
     ) {
         val cacheLocal = lerCache()
 
@@ -177,50 +168,66 @@ class PesquisaActivity : AppCompatActivity() {
     private fun processarCSV(
         body: String,
         numero: String,
-        callback: (List<Map<String, String>>) -> Unit
+        callback: (List<Map<String, Any>>) -> Unit
     ) {
-        val grupos = mutableMapOf<String, MutableList<String>>()
-        val dadosBase = mutableMapOf<String, List<String>>()
+        val redeParaBlocos = mutableMapOf<String, MutableMap<String, MutableList<String>>>()
+        var numeroCircuito = numero
 
         for (linha in body.split("\n").drop(1)) {
-
             val colunas = linha.split(",")
-
             if (colunas.size >= 7 &&
                 colunas[0].trim().equals(numero.trim(), ignoreCase = true)
             ) {
+                numeroCircuito = colunas[0].trim()
+                val mfr = colunas[3].trim()
+                val sb = colunas[4].replace("SB", "", true).trim()
+                val odf = colunas[5].trim()
+                val posicao = colunas[2].trim()
+                val rede = colunas[6].trim()
 
-                val chave =
-                    "${colunas[5]}_${colunas[4]}_${colunas[3]}_${colunas[6]}"
+                val blocoChave = "ODF: $odf | SB: $sb | MFR: $mfr"
 
-                if (!grupos.containsKey(chave)) {
-                    grupos[chave] = mutableListOf()
-                    dadosBase[chave] = colunas
+                if (!redeParaBlocos.containsKey(rede)) {
+                    redeParaBlocos[rede] = mutableMapOf()
                 }
-
-                grupos[chave]?.add(colunas[2])
+                if (!redeParaBlocos[rede]!!.containsKey(blocoChave)) {
+                    redeParaBlocos[rede]!![blocoChave] = mutableListOf()
+                }
+                redeParaBlocos[rede]!![blocoChave]?.add(posicao)
             }
         }
 
-        val resultadoFinal = mutableListOf<Map<String, String>>()
+        val resultadoFinal = mutableListOf<Map<String, Any>>()
 
-        for (chave in grupos.keys) {
+        for (rede in redeParaBlocos.keys.sorted()) {
+            val blocosMap = redeParaBlocos[rede]!!
+            val blocosOrdenados = blocosMap.keys.sortedBy { it }
 
-            val base = dadosBase[chave]!!
+            val listaItensBloco = mutableListOf<Map<String, String>>()
+            for (blocoChave in blocosOrdenados) {
+                val posicoesList = blocosMap[blocoChave]!!.sortedBy { it.toIntOrNull() ?: 0 }
+                val posicoesStr = posicoesList.joinToString(" e ")
 
-            val posicoes =
-                grupos[chave]!!
-                    .sortedBy { it.toIntOrNull() ?: 0 }
-                    .joinToString(" e ")
+                val partes = blocoChave.split(" | ")
+                val odfVal = partes.getOrNull(0)?.substringAfter("ODF: ")?.trim() ?: ""
+                val sbVal = partes.getOrNull(1)?.substringAfter("SB: ")?.trim() ?: ""
+                val mfrVal = partes.getOrNull(2)?.substringAfter("MFR: ")?.trim() ?: ""
+
+                listaItensBloco.add(
+                    mapOf(
+                        "odf" to odfVal,
+                        "sb" to sbVal,
+                        "mfr" to mfrVal,
+                        "posicao" to posicoesStr
+                    )
+                )
+            }
 
             resultadoFinal.add(
                 mapOf(
-                    "numero" to base[0],
-                    "odf" to base[5],
-                    "sb" to base[4].replace("SB", "", true).trim(),
-                    "mfr" to base[3],
-                    "rede" to base[6],
-                    "posicoes" to posicoes
+                    "numero" to numeroCircuito,
+                    "rede" to rede,
+                    "blocos" to listaItensBloco
                 )
             )
         }
@@ -242,24 +249,21 @@ class PesquisaActivity : AppCompatActivity() {
             null
         }
 
-    private fun obterNota(numero: String): String {
+    private fun obterNota(chave: String): String {
         val prefs = getSharedPreferences("notas_circuitos", MODE_PRIVATE)
-        return prefs.getString(numero.trim(), "") ?: ""
+        return prefs.getString(chave.trim(), "") ?: ""
     }
 
-    private fun guardarNota(numero: String, nota: String) {
+    private fun guardarNota(chave: String, nota: String) {
         val prefs = getSharedPreferences("notas_circuitos", MODE_PRIVATE)
-        prefs.edit().putString(numero.trim(), nota.trim()).apply()
+        prefs.edit().putString(chave.trim(), nota.trim()).apply()
     }
 
-    private fun criarCard(
-        numero: String,
-        odf: String,
-        posicao: String,
-        mfr: String,
-        sb: String,
-        rede: String
-    ): CardView {
+    private fun criarCard(item: Map<String, Any>): CardView {
+        val numero = item["numero"] as? String ?: ""
+        val rede = item["rede"] as? String ?: ""
+        @Suppress("UNCHECKED_CAST")
+        val blocos = item["blocos"] as? List<Map<String, String>> ?: emptyList()
 
         val card = CardView(this).apply {
             radius = 24f
@@ -272,7 +276,6 @@ class PesquisaActivity : AppCompatActivity() {
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
-
         params.setMargins(0, 0, 0, 40)
         card.layoutParams = params
 
@@ -282,14 +285,38 @@ class PesquisaActivity : AppCompatActivity() {
         }
 
         layout.addView(criarTexto("Número: $numero", true))
-        layout.addView(criarTexto("ODF: $odf"))
-        layout.addView(criarTexto("SB: $sb"))
-        layout.addView(criarTexto("MFR: $mfr"))
-        layout.addView(criarTexto("Posição: $posicao"))
-        layout.addView(criarTexto("Rede: $rede"))
+        val tvRede = criarTexto("Rede: $rede", true)
+        tvRede.setTextColor(Color.parseColor("#006064"))
+        layout.addView(tvRede)
 
-        // --- NOTAS RÁPIDAS (DIÁRIO DE CAMPO) ---
-        val notaAtual = obterNota(numero)
+        val divider = View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                2
+            ).apply { setMargins(0, 4, 0, 16) }
+            setBackgroundColor(Color.parseColor("#44000000"))
+        }
+        layout.addView(divider)
+
+        for (bloco in blocos) {
+            val odf = bloco["odf"] ?: ""
+            val sb = bloco["sb"] ?: ""
+            val mfr = bloco["mfr"] ?: ""
+            val pos = bloco["posicao"] ?: ""
+
+            layout.addView(criarTexto("• ODF: $odf | SB: $sb | MFR: $mfr\n  Posição: $pos", false))
+            
+            val spacer = View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    10
+                )
+            }
+            layout.addView(spacer)
+        }
+
+        val chaveNota = "${numero}_${rede}"
+        val notaAtual = obterNota(chaveNota)
         if (notaAtual.isNotEmpty()) {
             val tvNota = TextView(this).apply {
                 text = "📝 Nota: $notaAtual"
@@ -314,17 +341,17 @@ class PesquisaActivity : AppCompatActivity() {
         }
         btnNota.setOnClickListener {
             val input = EditText(this).apply {
-                setText(obterNota(numero))
+                setText(obterNota(chaveNota))
                 hint = "Escreve aqui uma nota (ex: Chave mudada)"
                 setPadding(40, 30, 40, 30)
                 setTextColor(Color.BLACK)
             }
             AlertDialog.Builder(this)
-                .setTitle("Nota de Campo - Circuito $numero")
+                .setTitle("Nota - Circuito $numero (Rede $rede)")
                 .setView(input)
                 .setPositiveButton("Guardar") { _, _ ->
                     val novaNota = input.text.toString().trim()
-                    guardarNota(numero, novaNota)
+                    guardarNota(chaveNota, novaNota)
                     Toast.makeText(this, "Nota guardada com sucesso!", Toast.LENGTH_SHORT).show()
                     val et = findViewById<EditText>(R.id.etNumero)
                     if (et.text.toString().trim().isNotEmpty()) {
@@ -337,7 +364,6 @@ class PesquisaActivity : AppCompatActivity() {
         layout.addView(btnNota)
 
         card.addView(layout)
-
         return card
     }
 

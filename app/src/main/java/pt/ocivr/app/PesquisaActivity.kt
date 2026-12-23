@@ -171,6 +171,7 @@ class PesquisaActivity : AppCompatActivity() {
         callback: (List<Map<String, Any>>) -> Unit
     ) {
         val redeParaBlocos = mutableMapOf<String, MutableMap<String, MutableList<String>>>()
+        val ordemRedes = mutableListOf<String>()
         var numeroCircuito = numero
 
         for (linha in body.split("\n").drop(1)) {
@@ -187,6 +188,9 @@ class PesquisaActivity : AppCompatActivity() {
 
                 val blocoChave = "ODF: $odf | SB: $sb | MFR: $mfr"
 
+                if (!ordemRedes.contains(rede)) {
+                    ordemRedes.add(rede)
+                }
                 if (!redeParaBlocos.containsKey(rede)) {
                     redeParaBlocos[rede] = mutableMapOf()
                 }
@@ -199,12 +203,11 @@ class PesquisaActivity : AppCompatActivity() {
 
         val resultadoFinal = mutableListOf<Map<String, Any>>()
 
-        for (rede in redeParaBlocos.keys.sorted()) {
+        for (rede in ordemRedes) {
             val blocosMap = redeParaBlocos[rede]!!
-            val blocosOrdenados = blocosMap.keys.sortedBy { it }
 
             val listaItensBloco = mutableListOf<Map<String, String>>()
-            for (blocoChave in blocosOrdenados) {
+            for (blocoChave in blocosMap.keys) {
                 val posicoesList = blocosMap[blocoChave]!!.sortedBy { it.toIntOrNull() ?: 0 }
                 val posicoesStr = posicoesList.joinToString(" e ")
 
@@ -304,12 +307,12 @@ class PesquisaActivity : AppCompatActivity() {
             val mfr = bloco["mfr"] ?: ""
             val pos = bloco["posicao"] ?: ""
 
-            layout.addView(criarTexto("• ODF: $odf | SB: $sb | MFR: $mfr\n  Posição: $pos", false))
+            layout.addView(criarTexto("ODF: $odf | SB: $sb | MFR: $mfr | Posição: $pos", false))
             
             val spacer = View(this).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
-                    10
+                    8
                 )
             }
             layout.addView(spacer)

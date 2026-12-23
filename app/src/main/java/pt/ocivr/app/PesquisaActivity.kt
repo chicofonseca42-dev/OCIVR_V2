@@ -307,7 +307,9 @@ class PesquisaActivity : AppCompatActivity() {
             val mfr = bloco["mfr"] ?: ""
             val pos = bloco["posicao"] ?: ""
 
-            layout.addView(criarTexto("ODF: $odf | SB: $sb | MFR: $mfr | Posição: $pos", false))
+            val tvBloco = criarTexto("ODF: $odf | SB: $sb | MFR: $mfr | Fibras: $pos", false)
+            tvBloco.textSize = 13.5f
+            layout.addView(tvBloco)
             
             val spacer = View(this).apply {
                 layoutParams = LinearLayout.LayoutParams(

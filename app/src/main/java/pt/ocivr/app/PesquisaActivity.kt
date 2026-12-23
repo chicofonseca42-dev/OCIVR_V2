@@ -307,8 +307,8 @@ class PesquisaActivity : AppCompatActivity() {
             val mfr = bloco["mfr"] ?: ""
             val pos = bloco["posicao"] ?: ""
 
-            val tvBloco = criarTexto("ODF: $odf | SB: $sb | MFR: $mfr | Fibras: $pos", false)
-            tvBloco.textSize = 13.5f
+            val tvBloco = criarTexto("ODF$odf / SB$sb / MFR$mfr / Fibras $pos", false)
+            tvBloco.textSize = 14f
             layout.addView(tvBloco)
             
             val spacer = View(this).apply {

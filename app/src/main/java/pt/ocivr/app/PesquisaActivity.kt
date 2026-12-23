@@ -284,7 +284,7 @@ class PesquisaActivity : AppCompatActivity() {
 
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(40, 40, 40, 40)
+            setPadding(24, 35, 24, 35)
         }
 
         layout.addView(criarTexto("Número: $numero", true))
